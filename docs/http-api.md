@@ -20,7 +20,7 @@ twrate serve --history-file ./rates.jsonl
 只確認 process 可回應，不查詢上游銀行。
 
 ```json
-{"status":"ok"}
+{ "status": "ok" }
 ```
 
 ### `GET /api/banks`
@@ -37,12 +37,12 @@ curl 'http://127.0.0.1:3000/api/rates?currency=USD&currency=JPY&action=buy&type=
 
 參數：
 
-| 參數 | 值 | 預設 |
-| --- | --- | --- |
-| `currency` | 重複的三碼幣別，1–10 個 | 必填 |
-| `action` | `buy`、`sell` | 無；依 spread 排序 |
-| `type` | `spot`、`cash` | `spot` |
-| `top` | 每個幣別 1–100 筆 | `100` |
+| 參數       | 值                      | 預設               |
+| ---------- | ----------------------- | ------------------ |
+| `currency` | 重複的三碼幣別，1–10 個 | 必填               |
+| `action`   | `buy`、`sell`           | 無；依 spread 排序 |
+| `type`     | `spot`、`cash`          | `spot`             |
+| `top`      | 每個幣別 1–100 筆       | `100`              |
 
 成功回應即使有部分銀行失敗仍為 `200`：
 
@@ -58,7 +58,7 @@ curl 'http://127.0.0.1:3000/api/rates?currency=USD&currency=JPY&action=buy&type=
       "spotSell": 31.8
     }
   ],
-  "failures": [{"exchange":"DBS_BANK","error":"upstream unavailable"}]
+  "failures": [{ "exchange": "DBS_BANK", "error": "upstream unavailable" }]
 }
 ```
 

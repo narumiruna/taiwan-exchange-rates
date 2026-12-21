@@ -54,23 +54,23 @@ twrate --list-currencies --bank sinopac
 
 ### CLI reference
 
-| Option / command | 說明 | 預設 |
-| --- | --- | --- |
-| `<currency...>` | 一個以上三碼幣別 | 必填 |
-| `-b, --bank <bank>` | 只查一家銀行 | 全部 |
-| `--action buy\|sell` | 顧客買入／賣出外幣 | 無 |
-| `--type spot\|cash` | 牌價種類 | `spot` |
-| `--sort price\|spread` | 每個幣別排序；`price` 需要 action | 有 action 時 `price`，否則 `spread` |
-| `--top <n>` | 每個幣別保留前 N 家 | 全部 |
-| `--format table\|json\|csv` | 輸出格式 | `table` |
-| `--timeout <ms>` | 每個 HTTP request timeout | `30000` |
-| `--cache-ttl <ms>` | 成功結果的 process-local TTL cache | `0`（關閉） |
-| `--max-concurrency <n>` | 同時執行的 provider 數量 | 全部 |
-| `--min-start-interval <ms>` | provider 啟動的最小間隔 | `0` |
-| `--history-file <path>` | 明確寫入／讀取 JSONL | 不寫入 |
-| `history` | 依幣別、銀行、時間與 limit 讀取 history | — |
-| `alert` | 檢查買入／賣出門檻 | — |
-| `serve` | 啟動本機 HTTP API 與 web UI | `127.0.0.1:3000` |
+| Option / command            | 說明                                    | 預設                                |
+| --------------------------- | --------------------------------------- | ----------------------------------- |
+| `<currency...>`             | 一個以上三碼幣別                        | 必填                                |
+| `-b, --bank <bank>`         | 只查一家銀行                            | 全部                                |
+| `--action buy\|sell`        | 顧客買入／賣出外幣                      | 無                                  |
+| `--type spot\|cash`         | 牌價種類                                | `spot`                              |
+| `--sort price\|spread`      | 每個幣別排序；`price` 需要 action       | 有 action 時 `price`，否則 `spread` |
+| `--top <n>`                 | 每個幣別保留前 N 家                     | 全部                                |
+| `--format table\|json\|csv` | 輸出格式                                | `table`                             |
+| `--timeout <ms>`            | 每個 HTTP request timeout               | `30000`                             |
+| `--cache-ttl <ms>`          | 成功結果的 process-local TTL cache      | `0`（關閉）                         |
+| `--max-concurrency <n>`     | 同時執行的 provider 數量                | 全部                                |
+| `--min-start-interval <ms>` | provider 啟動的最小間隔                 | `0`                                 |
+| `--history-file <path>`     | 明確寫入／讀取 JSONL                    | 不寫入                              |
+| `history`                   | 依幣別、銀行、時間與 limit 讀取 history | —                                   |
+| `alert`                     | 檢查買入／賣出門檻                      | —                                   |
+| `serve`                     | 啟動本機 HTTP API 與 web UI             | `127.0.0.1:3000`                    |
 
 一般查詢成功為 `0`、沒有資料或 request 失敗為 `1`、參數錯誤為 `2`。`alert` 的 `0` 表示門檻觸發、`1` 表示未觸發或沒有可執行牌價、`2` 表示參數錯誤。
 
