@@ -5,7 +5,22 @@
 只有明確傳入 `--history-file` 時 CLI 才會寫檔，不會建立隱藏的全域資料。每完成一次查詢，就 append 一行 versioned JSON：
 
 ```json
-{"version":1,"recordedAt":"2026-09-20T12:00:00.000Z","exchanges":["BANK_OF_TAIWAN"],"requestedCurrencies":["USD"],"rates":[{"exchange":"BANK_OF_TAIWAN","fetchedAt":"2026-09-20T12:00:00.000Z","source":"USD","target":"TWD","spotBuy":31,"spotSell":32}]}
+{
+  "version": 1,
+  "recordedAt": "2026-09-20T12:00:00.000Z",
+  "exchanges": ["BANK_OF_TAIWAN"],
+  "requestedCurrencies": ["USD"],
+  "rates": [
+    {
+      "exchange": "BANK_OF_TAIWAN",
+      "fetchedAt": "2026-09-20T12:00:00.000Z",
+      "source": "USD",
+      "target": "TWD",
+      "spotBuy": 31,
+      "spotSell": 32
+    }
+  ]
+}
 ```
 
 ```sh
@@ -23,11 +38,7 @@ twrate history USD --bank bot --since 2026-09-01T00:00:00Z --until 2026-09-30T23
 Node.js API 由獨立 subpath 提供，root import 不會載入 `node:fs`：
 
 ```ts
-import {
-  appendHistory,
-  createHistoryRecord,
-  readHistory,
-} from "taiwan-exchange-rates/history"
+import { appendHistory, createHistoryRecord, readHistory } from "taiwan-exchange-rates/history"
 
 const record = createHistoryRecord(rates, {
   exchanges: ["BANK_OF_TAIWAN"],
@@ -62,11 +73,11 @@ twrate alert JPY --action sell --type cash --at-or-above 0.22 --format json
 
 Exit code：
 
-| Code | 意義 |
-| --- | --- |
-| `0` | 門檻已觸發 |
-| `1` | 有效查詢但未達門檻，或沒有可執行牌價 |
-| `2` | CLI 參數無效 |
+| Code | 意義                                 |
+| ---- | ------------------------------------ |
+| `0`  | 門檻已觸發                           |
+| `1`  | 有效查詢但未達門檻，或沒有可執行牌價 |
+| `2`  | CLI 參數無效                         |
 
 可用 exit code 接 cron、systemd timer 或外部通知服務：
 

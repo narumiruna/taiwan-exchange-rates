@@ -28,4 +28,3 @@ jobs:
           node-version: 20.18.1
       - name: Smoke test the built package without development tools
         run: node scripts/package-smoke.mjs
-
